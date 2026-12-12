@@ -502,6 +502,16 @@ public class AsyncContextImpl implements AsyncContext, AsyncContextCallback {
 
 
     /**
+     * Has the processing of an error for this asynchronous request started?
+     *
+     * @return {@code true} if {@link #setErrorState(Throwable, boolean)} has been called for this request
+     */
+    public boolean isErrorProcessingStarted() {
+        return hasErrorProcessingStarted.get();
+    }
+
+
+    /**
      * Sets the error state and optionally fires onError events to all registered listeners.
      *
      * @param t The throwable that caused the error, or {@code null}
